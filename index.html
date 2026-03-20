@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eid Mubarak, My Love | Shanza Ayoub</title>
+    <style>
+        /* Base Styles & Typography */
+        :root {
+            --gold: #d4af37;
+            --soft-pink: #ffe4e1;
+            --deep-purple: #2d0b3d;
+            --night-sky: #0b0e14;
+            --cream: #fffdf5;
+            --text-dark: #2c3e50;
+            --text-light: #f1f1f1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', serif;
+        }
+
+        body {
+            background-color: var(--night-sky);
+            overflow: hidden;
+            color: var(--text-light);
+            transition: background 1s ease;
+        }
+
+        /* Background Elements - CSS Only */
+        .stars-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: twinkle var(--duration) infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); box-shadow: 0 0 10px white; }
+        }
+
+        .crescent-moon {
+            position: absolute;
+            top: 50px;
+            right: 50px;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            box-shadow: 15px 15px 0 0 var(--gold);
+            transform: rotate(-20deg);
+            filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.5));
+            animation: float 4s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(-20deg); }
+            50% { transform: translateY(-20px) rotate(-15deg); }
+        }
+
+        .lantern {
+            position: absolute;
+            width: 40px;
+            height: 60px;
+            background: var(--gold);
+            clip-path: polygon(20% 0%, 80% 0%, 100% 20%, 100% 80%, 80% 100%, 20% 100%, 0% 80%, 0% 20%);
+            opacity: 0.6;
+            filter: blur(1px);
+            animation: sway 5s infinite ease-in-out;
+        }
+
+        @keyframes sway {
+            0%, 100% { transform: rotate(-5deg); transform-origin: top; }
+            50% { transform: rotate(5deg); transform-origin: top; }
+        }
+
+        /* Page Management */
+        .page {
+            display: none;
+            height: 100vh;
+            width: 100%;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .page.active {
+            display: flex;
+            opacity: 1;
+            z-index: 10;
+        }
+
+        /* Content Styling */
+        .content-card {
+            max-width: 600px;
+            padding: 30px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            animation: slideUp 1s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        h1 { font-size: 2.5rem; color: var(--gold); margin-bottom: 20px; text-shadow: 0 0 10px rgba(212, 175, 55, 0.5); }
+        p { font-size: 1.2rem; line-height: 1.6; margin-bottom: 20px; color: #e0e0e0; }
+        .highlight { color: var(--gold); font-weight: bold; }
+
+        /* Buttons */
+        .btn-container {
+            margin-top: 30px;
+            display: flex;
+            gap: 20px;
+        }
+
+        button {
+            padding: 12px 30px;
+            background: transparent;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            cursor: pointer;
+            border-radius: 50px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        button:hover {
+            background: var(--gold);
+            color: var(--night-sky);
+            box-shadow: 0 0 20px var(--gold);
+        }
+
+        /* Special Page Variations */
+        .light-mode { background: var(--cream) !important; color: var(--text-dark) !important; }
+        .light-mode .content-card { background: rgba(0,0,0,0.05); border: 1px solid var(--gold); }
+        .light-mode p { color: var(--text-dark); }
+        .light-mode h1 { color: #8e44ad; }
+
+        /* Heart Animation */
+        .heart {
+            display: inline-block;
+            color: #e74c3c;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+
+        /* Surprise System */
+        .surprise-box {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            border: 1px dashed var(--gold);
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 10px;
+            font-style: italic;
+        }
+
+        /* Sparkles */
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            box-shadow: 0 0 10px white;
+            border-radius: 50%;
+            animation: sparkleMove 3s infinite linear;
+        }
+
+        @keyframes sparkleMove {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-100px) scale(0); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars-container" id="starsContainer"></div>
+    <div class="crescent-moon"></div>
+
+    <!-- Page 1: Home -->
+    <div class="page active" id="p1">
+        <div class="content-card">
+            <h1>Eid Mubarak, <br>My Love Shanza Ayoub <span class="heart">💖</span></h1>
+            <p>Welcome to a journey created just for you. This isn't just a wish; it's a piece of my heart wrapped in digital starlight.</p>
+            <div class="btn-container">
+                <button onclick="nextPage(2)">Begin Our Journey</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 2: First Feelings -->
+    <div class="page" id="p2">
+        <div class="content-card">
+            <h1>How You Changed My Life</h1>
+            <p>Shanza, before you, the world was just colors and noise. You brought a rhythm to my heart that I never knew existed. Every moment since you've been in my life feels like a blessing I never deserved but will always cherish.</p>
+            <div class="btn-container">
+                <button onclick="nextPage(1)">Back</button>
+                <button onclick="nextPage(3)">Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 3: Your Beautiful Voice -->
+    <div class="page light-mode" id="p3">
+        <div class="content-card">
+            <h1>The Melody of Your Voice</h1>
+            <p>There is a special peace in your voice, Shanza. Whether you're laughing or just whispering my name, it's the only sound that can instantly calm the chaos in my mind. It is my favorite song, today and forever.</p>
+            <div class="btn-container">
+                <button onclick="nextPage(2)">Back</button>
+                <button onclick="nextPage(4)">Next</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 4: Apology -->
+    <div class="page" id="p4">
+        <div class="content-card" style="border-color: #7f8c8d;">
+            <h1>From the Bottom of My Heart</h1>
+            <p>I know I'm not perfect. Sometimes I stumble, sometimes I misunderstand. If I have ever caused a shadow of sadness on your face, I am deeply sorry. You deserve nothing but the purest happiness, and I promise to be better for you every single day.</p>
+            <div class="btn-container">
+                <button onclick="nextPage(3)">Back</button>
+                <button onclick="nextPage(5)">I Forgive You</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 5: Meaning -->
+    <div class="page" id="p5">
+        <div class="content-card">
+            <h1>What You Mean to Me</h1>
+            <p>You are my "Sakoon". In the middle of this busy world, you are my safe harbor. You aren't just my partner; you are the person my soul recognized before my eyes even saw you.</p>
+            <div class="btn-container">
+                <button onclick="nextPage(4)">Back</button>
+                <button onclick="nextPage(6)">Our Story</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 6: Our Story -->
+    <div class="page light-mode" id="p6">
+        <div class="content-card">
+            <h1>The Beautiful Bond</h1>
+            <p>Our story isn't written in books; it's written in the late-night conversations, the shared dreams, and the quiet understanding we have. It’s a bond built on respect, growth, and an unbreakable love.</p>
+            <div class="btn-container">
+                <button onclick="nextPage(5)">Back</button>
+                <button onclick="nextPage(7)">A Special Date</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 7: 14th January -->
+    <div class="page" id="p7">
+        <div class="content-card" style="border: 2px solid var(--gold);">
+            <h1>14th January ✨</h1>
+            <p>The day everything changed. The day we came close. This date is etched in my heart as the beginning of "Us". It’s not just a day on the calendar; it's the anniversary of my happiness.</p>
+            <div class="btn-container">
+                <button onclick="nextPage(6)">Back</button>
+                <button onclick="nextPage(8)">Memories</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 8: Memories -->
+    <div class="page" id="p8">
+        <div class="content-card">
+            <h1>Treasured Moments</h1>
+            <p>I still remember the first time I felt our connection deepen. The way you care for me, the way you support my dreams—these memories are my most valuable possessions.</p>
+            <div class="btn-container">
+                <button onclick="nextPage(7)">Back</button>
+                <button onclick="nextPage(9)">What I Love</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 9: Qualities -->
+    <div class="page light-mode" id="p9">
+        <div class="content-card">
+            <h1>Why You Are Amazing</h1>
+            <p style="text-align: left; font-size: 1rem;">
+                ✨ Your unmatched kindness<br>
+                ✨ The way your eyes sparkle<br>
+                ✨ Your strength and resilience<br>
+                ✨ How you respect everyone<br>
+                ✨ Your beautiful soul<br>
+                ✨ Your infectious smile<br>
+                ✨ The way you love me
+            </p>
+            <div class="btn-container">
+                <button onclick="nextPage(8)">Back</button>
+                <button onclick="nextPage(10)">For Your Brothers</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 10: Brothers -->
+    <div class="page" id="p10">
+        <div class="content-card">
+            <h1>Respect to Your Brothers</h1>
+            <p>A very warm and respectful Eid Mubarak to <b>Faizan bhai, Farhan bhai, and Arslan bhai</b>. May Allah bless them with immense success and happiness for being the pillars of your strength.</p>
+            <div class="btn-container">
+                <button onclick="nextPage(9)">Back</button>
+                <button onclick="nextPage(11)">For Your Family</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 11: Family -->
+    <div class="page" id="p11">
+        <div class="content-card">
+            <h1>To Your Respected Family</h1>
+            <p>Eid Mubarak to your entire family. Thank you for raising someone as incredible as Shanza. My prayers and deepest respects are with all of you on this blessed day.</p>
+            <div class="btn-container">
+                <button onclick="nextPage(10)">Back</button>
+                <button onclick="nextPage(12)">The Moon & You</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 12: Chand & You -->
+    <div class="page" id="p12">
+        <div class="content-card">
+            <h1>Chand Raat</h1>
+            <p>People look at the sky to find the Eid moon, but I don't need to. I have my moon right here with me. Your glow is brighter than any celestial body in the universe.</p>
+            <div class="btn-container">
+                <button onclick="nextPage(11)">Back</button>
+                <button onclick="nextPage(13)">My Duas</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 13: Duas -->
+    <div class="page light-mode" id="p13">
+        <div class="content-card">
+            <h1>My Prayers for You</h1>
+            <p>May Allah (SWT) protect you from every evil eye, grant you the highest success, and keep that beautiful smile fixed on your face forever. May this Eid be the start of your most successful year yet.</p>
+            <div class="btn-container">
+                <button onclick="nextPage(12)">Back</button>
+                <button onclick="nextPage(14)">Promises</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 14: Promises -->
+    <div class="page" id="p14">
+        <div class="content-card">
+            <h1>My Commitment</h1>
+            <p>I promise to stand by you in every storm, to celebrate your every win, and to love you more with every passing Eid. You will never walk alone, Shanza.</p>
+            <div class="btn-container">
+                <button onclick="nextPage(13)">Back</button>
+                <button onclick="nextPage(15)">Peak Emotion</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 15: Emotional Peak -->
+    <div class="page" id="p15">
+        <div class="content-card">
+            <h1>I Am Truly Blessed</h1>
+            <p>Life with you feels like a dream I never want to wake up from. Muhammad Awais is nothing without his Shanza. You are my home, my heart, and my entire world.</p>
+            <div class="btn-container">
+                <button onclick="nextPage(14)">Back</button>
+                <button onclick="nextPage(16)">A Surprise?</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 16: Pre-Surprise -->
+    <div class="page light-mode" id="p16">
+        <div class="content-card">
+            <h1>Wait... there's more.</h1>
+            <p>I have hidden some tiny secrets for you. Are you ready to see them?</p>
+            <div class="btn-container">
+                <button onclick="nextPage(17)">Ready for Something Special? ✨</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 17-19: Surprises -->
+    <div class="page" id="p17">
+        <div class="content-card">
+            <h1>Surprise 1</h1>
+            <button onclick="toggleSurprise('s1')">Click to Reveal</button>
+            <div id="s1" class="surprise-box">"Every time I think of you, I whisper a 'SubhanAllah' because you are a masterpiece."</div>
+            <div class="btn-container">
+                <button onclick="nextPage(18)">Next Surprise</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="page" id="p18">
+        <div class="content-card">
+            <h1>Surprise 2</h1>
+            <button onclick="toggleSurprise('s2')">Deep Message</button>
+            <div id="s2" class="surprise-box">"In every prayer (Dua), your name comes before mine. That's how much you mean to me."</div>
+            <div class="btn-container">
+                <button onclick="nextPage(19)">Next Surprise</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="page" id="p19">
+        <div class="content-card">
+            <h1>Surprise 3</h1>
+            <button onclick="toggleSurprise('s3')">Open My Heart</button>
+            <div id="s3" class="surprise-box">"If I could give you one gift, I would give you my eyes so you could see how perfectly beautiful you are to me."</div>
+            <div class="btn-container">
+                <button onclick="nextPage(20)">The Final Word</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 20: Final -->
+    <div class="page" id="p20">
+        <div class="content-card">
+            <h1 style="font-size: 3rem;">Eid Mubarak!</h1>
+            <p>May our love grow like the crescent moon into a full, glowing light. Have a wonderful day with your family, my love.</p>
+            <h2 style="color: var(--gold); margin-top: 20px;">Forever Yours,<br>Muhammad Awais 💖</h2>
+            <div class="btn-container">
+                <button onclick="nextPage(1)">Restart Journey</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create Stars
+        const container = document.getElementById('starsContainer');
+        const starCount = 150;
+
+        for (let i = 0; i < starCount; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = Math.random() * 3 + 'px';
+            star.style.width = size;
+            star.style.height = size;
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.setProperty('--duration', Math.random() * 3 + 2 + 's');
+            container.appendChild(star);
+        }
+
+        // Add Lanterns
+        for (let i = 0; i < 5; i++) {
+            const lantern = document.createElement('div');
+            lantern.className = 'lantern';
+            lantern.style.left = (i * 20) + 5 + '%';
+            lantern.style.top = '-10px';
+            lantern.style.animationDelay = (i * 0.5) + 's';
+            document.body.appendChild(lantern);
+        }
+
+        // Add Floating Sparkles
+        setInterval(() => {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = Math.random() * 100 + 'vw';
+            sparkle.style.top = '100vh';
+            document.body.appendChild(sparkle);
+            setTimeout(() => sparkle.remove(), 3000);
+        }, 300);
+
+        // Navigation Function
+        function nextPage(num) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(p => {
+                p.classList.remove('active');
+            });
+
+            // Show target page
+            const target = document.getElementById('p' + num);
+            target.classList.add('active');
+
+            // Toggle background based on theme
+            if (target.classList.contains('light-mode')) {
+                document.body.style.background = 'var(--cream)';
+            } else {
+                document.body.style.background = 'var(--night-sky)';
+            }
+        }
+
+        // Surprise Toggle
+        function toggleSurprise(id) {
+            const el = document.getElementById(id);
+            el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+        }
+    </script>
+</body>
+</html>
